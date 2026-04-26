@@ -1,7 +1,7 @@
 import os
 
 TEMP = os.getenv("TEMP", "/tmp")
-GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "AIzaSyDyC6PkSwZjirl0Zn0S8wkz6MGvWa5ubIw")
+GOOGLE_API_KEY = os.getenv("GOOGLE_API_KEY", "")
 GEMINI_OPENAI_BASE_URL = os.getenv(
     "GEMINI_OPENAI_BASE_URL", "https://generativelanguage.googleapis.com/v1beta/openai/"
 )
