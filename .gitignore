@@ -1,0 +1,27 @@
+# Environment
+
+.env
+
+# Python
+
+**pycache**/
+*.pyc
+venv/
+.venv/
+
+# IDE
+
+.vscode/
+
+# Data / DB
+
+data/
+*.sqlite3
+
+# PDFs / uploads
+
+*.pdf
+
+# Misc
+
+.cache/
