@@ -1,6 +1,9 @@
 from __future__ import annotations
 
 from pypdf import PdfReader
+from app import logger
+from app.logger import setup_logger
+from app.middleware import logging_middleware
 
 
 def extract_pdf_pages(file_path: str) -> list[dict]:
@@ -11,7 +14,7 @@ def extract_pdf_pages(file_path: str) -> list[dict]:
         text = (page.extract_text() or "").strip()
         if text:
             pages.append({"page": idx + 1, "text": text})
-
+    logger.info(f"pdf extracted successfully : {file_path}")
     return pages
 
 

@@ -3,6 +3,7 @@ from __future__ import annotations
 import os
 import uuid
 
+from app import logger
 from app.constants import (
     CHROMA_PERSIST_DIR,
     CHUNK_OVERLAP,
@@ -14,6 +15,8 @@ from app.llm import embed_query, embed_text, generate_answer
 from app.pdf_utils import chunk_text, extract_pdf_pages
 from app.schemas import AskResponse, SourceChunk
 from app.vector_store import VectorStore
+from app.logger import setup_logger
+from app.middleware import logging_middleware
 
 
 vector_store = VectorStore()
@@ -46,6 +49,7 @@ def ingest_pdf(file_path: str, source_name: str) -> int:
             )
 
     vector_store.add_chunks(ids, docs, embeddings, metadatas)
+    logger.info(f"embedding are inserted successfully : {len(ids)}")
     return len(ids)
 
 
@@ -56,6 +60,7 @@ def answer_question(question: str, top_k: int, source: str | None = None):
         top_k=top_k,
         source=source,
     )
+
 
     documents = (results.get("documents") or [[]])[0]
     metadatas = (results.get("metadatas") or [[]])[0]
